@@ -1,0 +1,100 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 10
+
+char stack[MAX][100];
+int top = -1;
+
+// Push operation (Visit new page)
+void push(char url[]) {
+    if (top == MAX - 1) {
+        printf("Browser History is Full!\n");
+    } else {
+        top++;
+        strcpy(stack[top], url);
+        printf("Visited: %s\n", url);
+    }
+}
+
+// Pop operation (Back button)
+void pop() {
+    if (top == -1) {
+        printf("No pages in browser history.\n");
+    } else {
+        printf("Going Back from: %s\n", stack[top]);
+        top--;
+        if (top != -1)
+            printf("Current Page: %s\n", stack[top]);
+        else
+            printf("No page currently open.\n");
+    }
+}
+
+// Peek operation (Current page)
+void peek() {
+    if (top == -1) {
+        printf("No page currently open.\n");
+    } else {
+        printf("Current Page: %s\n", stack[top]);
+    }
+}
+
+// Display browser history
+void display() {
+    int i;
+    if (top == -1) {
+        printf("Browser History is Empty.\n");
+    } else {
+        printf("\nBrowser History:\n");
+        for (i = top; i >= 0; i--) {
+            printf("%s\n", stack[i]);
+        }
+    }
+}
+
+int main() {
+    int choice;
+    char url[100];
+
+    do {
+        printf("\n--- Browser History Menu ---\n");
+        printf("1. Visit New Page (Push)\n");
+        printf("2. Back (Pop)\n");
+        printf("3. Current Page (Peek)\n");
+        printf("4. Display History\n");
+        printf("5. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter URL: ");
+                scanf("%s", url);
+                push(url);
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                peek();
+                break;
+
+            case 4:
+                display();
+                break;
+
+            case 5:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid Choice!\n");
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
